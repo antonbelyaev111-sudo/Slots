@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Блэкджек</title>
+<link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<h1>Блэкджек</h1><div>Фишки: <b id="chips"></b></div>
+<div>Дилер <b id="ds"></b></div><div class="hand" id="dh"></div>
+<div>Ты <b id="ps"></b></div><div class="hand" id="ph"></div>
+<div id="msg">Набери больше дилера, но не больше 21</div>
+<label>Ставка <select id="bet"><option>10</option><option selected>50</option><option>100</option><option>500</option></select></label>
+<button class="btn" id="deal">Раздать</button><button class="btn" id="hit" disabled>Ещё карту</button><button class="btn" id="stand" disabled>Хватит</button>
+<a class="back" href="index.html">В меню</a>
+<script src="app.js"></script><script>
+let deck,P,D,stake;
+const score=h=>{let s=0,a=0;h.forEach(c=>{const r=c.slice(0,-1);if(r==='A'){s+=11;a++}else s+=+r||10});while(s>21&&a--)s-=10;return s};
+function draw(open){
+  const put=(id,h,hide)=>$(id).innerHTML=h.map((c,i)=>`<div class="card">${hide&&i?'?':c}</div>`).join('');
+  put('dh',D,!open);put('ph',P);$('ps').textContent=score(P);$('ds').textContent=open?score(D):'';
+}
+function turn(on){$('hit').disabled=$('stand').disabled=!on;$('deal').disabled=$('bet').disabled=on}
+function end(){
+  const nat=h=>h.length===2&&score(h)===21,p=score(P);
+  if(p<=21&&!nat(P))while(score(D)<17)D.push(deck.pop());
+  const d=score(D);let m,t;
+  if(p>21){m=0;t='Перебор'}
+  else if(nat(P)&&!nat(D)){m=2.5;t='Блэкджек!'}
+  else if(nat(D)&&!nat(P)){m=0;t='У дилера блэкджек'}
+  else if(d>21||p>d){m=2;t='Ты выиграл'}
+  else if(p===d){m=1;t='Ничья'}
+  else{m=0;t='Дилер выиграл'}
+  load();chips+=stake*m;save();show();draw(true);turn(false);
+  $('msg').textContent=m?`${t}, получаешь ${stake*m}`:t;
+}
+$('deal').onclick=()=>{
+  load();stake=+$('bet').value;
+  if(chips<stake)return $('msg').textContent='Не хватает фишек, возьми бонус в меню';
+  chips-=stake;save();show();
+  deck=[];for(const s of'♠♥♦♣')for(const r of['A',2,3,4,5,6,7,8,9,10,'J','Q','K'])deck.push(r+s);
+  for(let i=deck.length-1;i;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+  P=[deck.pop(),deck.pop()];D=[deck.pop(),deck.pop()];
+  turn(true);$('msg').textContent='Твой ход';draw();
+  if(score(P)===21||score(D)===21)end();
+};
+$('hit').onclick=()=>{P.push(deck.pop());draw();if(score(P)>=21)end()};
+$('stand').onclick=end;
+</script></body></html>
