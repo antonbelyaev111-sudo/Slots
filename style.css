@@ -1,17 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Rubik+Mono+One&display=swap');
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 30%,#12806f,#06332f 75%);color:#fff6dc;font:500 17px Rubik,system-ui,sans-serif;text-align:center}
-h1{margin:0;font:28px 'Rubik Mono One',sans-serif;color:#ffd36a;text-shadow:0 2px 0 #b98220,0 4px 0 #8a5a10,0 8px 12px #0008}
-.btn{display:block;box-sizing:border-box;width:260px;padding:14px;border:0;border-radius:16px;background:#ff5a4f;color:#fff;font:800 18px Rubik,sans-serif;text-decoration:none;box-shadow:0 6px 0 #a5271f,0 10px 16px #0006;cursor:pointer}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #a5271f}
-.btn:disabled{opacity:.5}
-.back{color:#ffd36a}
-select{font:inherit;padding:6px;border-radius:8px}
+:root{--bg:#fff;--fg:#0d0d0d;--soft:#f4f4f4;--line:#e3e3e3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#212121;--fg:#ececec;--soft:#2f2f2f;--line:#444;color-scheme:dark}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;text-align:center}
+h1{margin:0;font-size:26px;font-weight:600}
+#msg{background:var(--soft);padding:10px 16px;border-radius:20px;max-width:320px}
+.btn{display:block;box-sizing:border-box;width:100%;max-width:320px;padding:13px;border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--fg);font:500 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{background:var(--soft)}
+#go,#deal,#bonus{background:var(--fg);color:var(--bg)}
+.btn:disabled{opacity:.35}
+.back{color:inherit;opacity:.6}
+select{font:inherit;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--fg)}
 .scene{perspective:600px;height:130px;display:flex;align-items:center;justify-content:center;gap:10px}
-.reel{width:86px;height:110px;border-radius:14px;background:linear-gradient(#9b9486,#fff 45%,#fff 55%,#9b9486);font-size:52px;line-height:110px;box-shadow:0 8px 0 #b98220,0 14px 20px #0007}
+.reel{width:86px;height:104px;border-radius:18px;background:var(--soft);border:1px solid var(--line);font-size:48px;line-height:104px}
 .reel.go{animation:roll .15s linear infinite}
 @keyframes roll{to{transform:rotateX(360deg)}}
 .cube{width:100px;height:100px;position:relative;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
-.cube i{position:absolute;inset:0;border-radius:14px;background:#fff6dc;color:#b3241c;border:2px solid #d9c690;font:normal 80px/96px serif;transform:var(--t) translateZ(50px)}
-.coin{width:120px;height:120px;position:relative;transform-style:preserve-3d;transition:transform 1.2s ease-out}
-.coin i{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#ffeaa6,#d99a22);border:6px solid #b98220;box-sizing:border-box;font:normal 52px/108px serif;color:#6b4300}
+.cube i{position:absolute;inset:0;border-radius:16px;background:var(--soft);border:1px solid var(--line);font:normal 80px/96px serif;transform:var(--t) translateZ(50px)}
+.coin{width:110px;height:110px;position:relative;transform-style:preserve-3d;transition:transform 1.2s ease-out}
+.coin i{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background:var(--soft);border:2px solid var(--line);font:normal 50px/106px serif}
 .coin i+i{transform:rotateY(180deg)}
+.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:76px}
+.card{width:50px;height:72px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600;font-size:18px;line-height:72px}
+/* неоновое лобби */
+:root,:root{--bg:#140c2b;--fg:#f4efff;--soft:#271a4d;--line:#4b3590;color-scheme:dark}
+body{background:radial-gradient(circle at 50% 0,#3b1d7a,#140c2b 65%) fixed #140c2b}
+h1{font-weight:800;text-shadow:0 0 8px #b36bff,0 0 22px #7a2cff}
+.btn{background:var(--soft);box-shadow:0 0 12px #7a2cff55;border-radius:14px}
+#go,#deal,#bonus{background:linear-gradient(#ffe27a,#ffae1f);color:#2b1600;border:0;font-weight:800;box-shadow:0 0 18px #ffae1f88}
+.reel,.card,.cube i,.coin i{border-color:#b36bff;box-shadow:0 0 12px #7a2cff88}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px}
+.grid .btn{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.grid span{font-size:44px}
