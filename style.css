@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Rubik+Mono+One&display=swap');
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 30%,#12806f,#06332f 75%);color:#fff6dc;font:500 17px Rubik,system-ui,sans-serif;text-align:center}
+h1{margin:0;font:28px 'Rubik Mono One',sans-serif;color:#ffd36a;text-shadow:0 2px 0 #b98220,0 4px 0 #8a5a10,0 8px 12px #0008}
+.btn{display:block;box-sizing:border-box;width:260px;padding:14px;border:0;border-radius:16px;background:#ff5a4f;color:#fff;font:800 18px Rubik,sans-serif;text-decoration:none;box-shadow:0 6px 0 #a5271f,0 10px 16px #0006;cursor:pointer}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #a5271f}
+.btn:disabled{opacity:.5}
+.back{color:#ffd36a}
+select{font:inherit;padding:6px;border-radius:8px}
+.scene{perspective:600px;height:130px;display:flex;align-items:center;justify-content:center;gap:10px}
+.reel{width:86px;height:110px;border-radius:14px;background:linear-gradient(#9b9486,#fff 45%,#fff 55%,#9b9486);font-size:52px;line-height:110px;box-shadow:0 8px 0 #b98220,0 14px 20px #0007}
+.reel.go{animation:roll .15s linear infinite}
+@keyframes roll{to{transform:rotateX(360deg)}}
+.cube{width:100px;height:100px;position:relative;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+.cube i{position:absolute;inset:0;border-radius:14px;background:#fff6dc;color:#b3241c;border:2px solid #d9c690;font:normal 80px/96px serif;transform:var(--t) translateZ(50px)}
+.coin{width:120px;height:120px;position:relative;transform-style:preserve-3d;transition:transform 1.2s ease-out}
+.coin i{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#ffeaa6,#d99a22);border:6px solid #b98220;box-sizing:border-box;font:normal 52px/108px serif;color:#6b4300}
+.coin i+i{transform:rotateY(180deg)}
