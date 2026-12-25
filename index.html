@@ -2,9 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Игры</title>
 <link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
 <h1>Игры</h1><div>Фишки: <b id="chips"></b></div>
-<a class="btn" href="slots.html">🎰 Слоты</a>
-<a class="btn" href="dice.html">🎲 Кубик</a>
-<a class="btn" href="coin.html">🪙 Монетка</a>
+<div class="grid"><a class="btn" href="slots.html"><span>🎰</span>Слоты</a><a class="btn" href="dice.html"><span>🎲</span>Кубик</a><a class="btn" href="coin.html"><span>🪙</span>Монетка</a><a class="btn" href="blackjack.html"><span>🃏</span>Блэкджек</a></div>
 <button class="btn" id="bonus">Бонус +500</button><div id="msg">Фишки только для игры, это не деньги</div>
 <script src="app.js"></script><script>
 $('bonus').onclick=()=>{load();if(Date.now()-bonusAt<864e5)return $('msg').textContent='Бонус уже взят, приходи позже';
