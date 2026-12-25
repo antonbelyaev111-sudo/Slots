@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слоты на фишки</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#17122b;color:#fff;font:18px system-ui,sans-serif;text-align:center}
+#reels{display:flex;gap:10px}
+#reels div{width:90px;height:110px;border-radius:16px;background:#fff;font-size:56px;line-height:110px}
+button{width:260px;padding:14px;border:0;border-radius:14px;font:bold 18px system-ui;background:#ffc83d;color:#222}
+button:disabled{opacity:.5}
+select{font-size:18px;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<h2>🎰 Слоты</h2>
+<div>Фишки: <b id="chips"></b></div>
+<div id="reels"><div>7️⃣</div><div>7️⃣</div><div>7️⃣</div></div>
+<div id="msg">Фишки только для игры, это не деньги</div>
+<label>Ставка <select id="bet"><option>10</option><option selected>50</option><option>100</option><option>500</option></select></label>
+<button id="spin">Крутить</button>
+<button id="bonus">Бонус +500 (раз в сутки)</button>
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const $ = id => document.getElementById(id);
+const S = ['7️⃣','🍋','🍇','🍫'], reels = [...$('reels').children];
+let chips = 1000, bonusAt = 0;
+try {
+  const d = JSON.parse(localStorage.getItem('slots'));
+  if (d) ({chips, bonusAt} = d);
+} catch (e) {}
+function show() {
+  $('chips').textContent = chips;
+  try { localStorage.setItem('slots', JSON.stringify({chips, bonusAt})); } catch (e) {}
+}
+const rnd = () => S[Math.floor(Math.random() * S.length)];
+$('spin').onclick = () => {
+  const bet = +$('bet').value;
+  if (chips < bet) return $('msg').textContent = 'Не хватает фишек';
+  chips -= bet;
+  const res = [rnd(), rnd(), rnd()];
+  const mult = res.every(s => s === res[0]) ? (res[0] === '7️⃣' ? 30 : 10) : 0;
+  chips += bet * mult;               // сохраняем сразу, чтобы закрытие не сбило счёт
+  try { localStorage.setItem('slots', JSON.stringify({chips, bonusAt})); } catch (e) {}
+  $('spin').disabled = $('bonus').disabled = true;
+  $('msg').textContent = 'Крутим…';
+  const t = setInterval(() => reels.forEach(r => r.textContent = rnd()), 80);
+  setTimeout(() => {
+    clearInterval(t);
+    reels.forEach((r, i) => r.textContent = res[i]);
+    $('msg').textContent = mult ? `Выигрыш +${bet * mult}!` : 'Мимо';
+    if (mult && tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    $('spin').disabled = $('bonus').disabled = false;
+    show();
+  }, 1200);
+};
+$('bonus').onclick = () => {
+  if (Date.now() - bonusAt < 864e5) return $('msg').textContent = 'Бонус уже взят, приходи позже';
+  bonusAt = Date.now(); chips += 500; $('msg').textContent = '+500 фишек!'; show();
+};
+show();
+</script>
+</body>
+</html>
